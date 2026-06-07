@@ -1,0 +1,56 @@
+{% extends "basic/layout.html" %}
+
+{# ── Head extras ──────────────────────────────────────────────────── #}
+{% block extrahead %}
+  {{ super() }}
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+{% endblock %}
+
+{# ── Page title ───────────────────────────────────────────────────── #}
+{% block htmltitle %}
+  <title>{{ title|striptags|e }}{% if titlesuffix %} — {{ titlesuffix }}{% endif %}</title>
+{% endblock %}
+
+{# ── Header bar ───────────────────────────────────────────────────── #}
+{% block header %}
+<header class="bn-header">
+  <div class="bn-header-inner">
+    <a class="bn-brand" href="{{ pathto(master_doc) }}">
+      <span class="bn-brand-dot">&#x25CF;</span>
+      {{ project }}
+    </a>
+    <nav class="bn-header-nav">
+      {% if parents %}
+        {% for parent in parents %}
+          <a href="{{ parent.link|e }}">{{ parent.title }}</a>
+          <span class="bn-sep">/</span>
+        {% endfor %}
+      {% endif %}
+    </nav>
+    <div class="bn-header-right">
+      {% if release %}
+        <span class="bn-version-badge">v{{ release }}</span>
+      {% endif %}
+    </div>
+  </div>
+</header>
+{% endblock %}
+
+{# ── Footer ───────────────────────────────────────────────────────── #}
+{% block footer %}
+<footer class="bn-footer">
+  <div class="bn-footer-inner">
+    <span>
+      {%- if show_copyright %}&#169; {{ copyright }}{% endif %}
+    </span>
+    <span>
+      Built with <a href="https://www.sphinx-doc.org/">Sphinx</a>
+      &amp; <span class="bn-theme-credit">Blue Nebula</span>
+    </span>
+  </div>
+</footer>
+{% endblock %}
